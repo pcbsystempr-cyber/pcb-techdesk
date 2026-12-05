@@ -1,6 +1,7 @@
 import { CONFIG } from './config.js';
 import { DEMO_MODE, createPublicTicket, uploadPublicAttachment, trackPublicTicket, submitEvaluation } from './db.js';
 import { qs, esc, fmtDate, statusPill, priorityPill, toast } from './utils.js';
+const tr=s=>window.PCBPrefs?.t(s)??s;
 
 qs('#schoolName').textContent=CONFIG.schoolName;
 qs('#deptName').textContent=CONFIG.departmentName;
@@ -96,12 +97,12 @@ form?.addEventListener('submit',async e=>{
   toggleOther(room,qs('#roomOtherField'),roomOther);
   if(staffSelect?.value==='__other_staff' && otherStaffName) requesterName.value=otherStaffName.value.trim();
   if(!requesterName.value.trim()){
-    if(staffSelect?.value==='__other_staff' && otherStaffName){otherStaffName.setCustomValidity('Escribe tu nombre y apellido.');otherStaffName.reportValidity();otherStaffName.setCustomValidity('')}
-    else if(staffSelect){staffSelect.setCustomValidity('Selecciona tu nombre o escoge Otro personal escolar.');staffSelect.reportValidity();staffSelect.setCustomValidity('')}
+    if(staffSelect?.value==='__other_staff' && otherStaffName){otherStaffName.setCustomValidity(tr('Escribe tu nombre y apellido.'));otherStaffName.reportValidity();otherStaffName.setCustomValidity('')}
+    else if(staffSelect){staffSelect.setCustomValidity(tr('Selecciona tu nombre o escoge Otro personal escolar.'));staffSelect.reportValidity();staffSelect.setCustomValidity('')}
     return;
   }
   if(!form.checkValidity()){form.reportValidity();return}
-  if(!issue.value){issue.setCustomValidity('Selecciona lo que ocurre.');issue.reportValidity();issue.setCustomValidity('');return}
+  if(!issue.value){issue.setCustomValidity(tr('Selecciona lo que ocurre.'));issue.reportValidity();issue.setCustomValidity('');return}
 
   submit.disabled=true;submit.textContent='Enviando boleta…';
   const fd=new FormData(form);

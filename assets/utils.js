@@ -1,8 +1,9 @@
 export function qs(sel,root=document){return root.querySelector(sel)}
 export function qsa(sel,root=document){return [...root.querySelectorAll(sel)]}
 export function esc(v=''){return String(v).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
-export function fmtDate(v){if(!v)return '—';return new Intl.DateTimeFormat('es-PR',{dateStyle:'medium',timeStyle:'short'}).format(new Date(v))}
-export function fmtDateOnly(v){if(!v)return '—';return new Intl.DateTimeFormat('es-PR',{dateStyle:'medium'}).format(new Date(v))}
+const loc=()=>document.documentElement.lang==='en'?'en-US':'es-PR';
+export function fmtDate(v){if(!v)return '—';return new Intl.DateTimeFormat(loc(),{dateStyle:'medium',timeStyle:'short'}).format(new Date(v))}
+export function fmtDateOnly(v){if(!v)return '—';return new Intl.DateTimeFormat(loc(),{dateStyle:'medium'}).format(new Date(v))}
 export function statusLabel(s){return ({new:'Nueva',triage:'Evaluación',assigned:'Asignada',in_progress:'En proceso',awaiting_user:'Esperando usuario',awaiting_parts:'Esperando pieza',resolved:'Resuelta',closed:'Cerrada',cancelled:'Cancelada'})[s]||s||'—'}
 export function priorityLabel(s){return ({critical:'Crítica',high:'Alta',medium:'Media',low:'Baja'})[s]||s||'—'}
 export function statusPill(s){return `<span class="status-pill status-${esc(s)}">${statusLabel(s)}</span>`}

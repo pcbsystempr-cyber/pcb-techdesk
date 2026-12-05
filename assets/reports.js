@@ -1,6 +1,7 @@
 import { DEMO_MODE, getSession, signOut, reportSummary, technicianStats, listTicketsForReport } from './db.js';
 import { qs, esc, fmtDate, statusLabel, priorityLabel, csvDownload, toast } from './utils.js';
 let chart=null, profile=null, rows=[];
+window.PCBPrefs?.applyChartTheme();
 function today(){return new Date().toISOString().slice(0,10)}function daysAgo(n){const d=new Date();d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)}
 async function boot(){if(DEMO_MODE)qs('#demoBanner').classList.remove('hidden');profile=await getSession();if(!profile){location.href='login.html';return}if(profile.role!=='admin'){location.href='app.html';return}qs('#from').value=daysAgo(30);qs('#to').value=today();qs('#logoutBtn').onclick=async()=>{await signOut();location.href='login.html'};qs('#runReport').onclick=load;qs('#exportCsv').onclick=()=>exportCsv();qs('#printReport').onclick=()=>window.print();await load()}
 async function load(){try{const from=qs('#from').value,to=qs('#to').value;const [summary,techs,tickets]=await Promise.all([reportSummary(from,to),technicianStats(from,to),listTicketsForReport(from,to)]);rows=tickets;renderSummary(summary);renderTechs(techs);renderChart(tickets);renderTable(tickets)}catch(err){toast(err.message,'error')}}

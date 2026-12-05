@@ -77,3 +77,125 @@
   .manual-staff-head .btn{width:auto}
 }
 @media(max-width:440px){.staff-profile-grid{grid-template-columns:1fr}}
+
+/* PCB TechDesk · avisos (toast) */
+.toast-wrap{position:fixed;right:16px;bottom:16px;z-index:300;display:flex;flex-direction:column;gap:8px;max-width:min(360px,calc(100% - 32px))}
+.toast{padding:12px 14px;border-radius:12px;background:var(--navy);color:#fff;font-size:12px;font-weight:700;box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.08)}
+.toast.error{background:#b33e4b}
+@media (max-width:760px){.toast-wrap{bottom:84px;right:10px;left:10px;max-width:none}}
+
+/* PCB TechDesk · preferencias (tema e idioma) */
+html.i18n-loading body{visibility:hidden}
+.prefs-controls{display:flex;align-items:center;gap:6px}
+.prefs-btn{width:40px;height:40px;display:inline-grid;place-items:center;font-size:16px;line-height:1;transition:.18s ease}
+.prefs-btn:hover{background:var(--surface2)}
+.prefs-lang{font-size:11px;font-weight:850;letter-spacing:.04em}
+.prefs-floating{position:fixed;top:12px;right:12px;z-index:90}
+.prefs-overlay{position:fixed;inset:0;z-index:400;display:grid;place-items:center;padding:16px;background:rgba(7,27,49,.55);backdrop-filter:blur(4px);animation:prefsFade .2s ease}
+.prefs-card{width:min(440px,100%);background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 30px 80px rgba(7,27,49,.35);animation:prefsUp .25s ease}
+.prefs-card h2{font-size:22px;letter-spacing:-.03em;margin:16px 0 6px}
+.prefs-card>p{margin:0 0 20px;color:var(--muted);font-size:13px;line-height:1.55}
+.prefs-group{margin-bottom:16px}
+.prefs-group>span{display:block;font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.prefs-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.prefs-option{display:flex;align-items:center;gap:9px;padding:13px 14px;border-radius:13px;border:1.5px solid var(--line-strong);background:var(--surface2);color:var(--text);font-weight:750;font-size:14px;cursor:pointer;transition:.15s ease}
+.prefs-option:hover{border-color:#7aa8e8}
+.prefs-option.active{border-color:var(--blue);background:var(--blue-soft);box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+.prefs-option:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.prefs-option-icon{font-size:18px;line-height:1}
+.prefs-go{width:100%;margin-top:6px;padding:13px 16px}
+@keyframes prefsFade{from{opacity:0}}
+@keyframes prefsUp{from{opacity:0;transform:translateY(12px) scale(.98)}}
+@media (prefers-reduced-motion:reduce){.prefs-overlay,.prefs-card{animation:none}}
+
+/* PCB TechDesk · tema oscuro */
+html[data-theme="dark"]{color-scheme:dark;
+  --bg:#0b1220;--surface:#111a2b;--surface2:#16223a;--line:#22314a;--line-strong:#2d3f5c;
+  --text:#e5ecf5;--muted:#93a3b8;--navy:#0a1a30;--navy2:#0f2440;
+  --blue-soft:#13284a;--green-soft:#0f2f22;--amber-soft:#33270f;--red-soft:#3a1720;--violet-soft:#251d47;
+  --shadow:0 8px 28px rgba(0,0,0,.35);--shadow-lg:0 20px 55px rgba(0,0,0,.45)}
+[data-theme="dark"] .topbar{background:rgba(11,18,32,.88)}
+[data-theme="dark"] .app-header{background:rgba(11,18,32,.9)}
+[data-theme="dark"] .drawer-head{background:rgba(17,26,43,.95)}
+[data-theme="dark"] .brand-mark{border:1px solid rgba(255,255,255,.1);box-shadow:none}
+[data-theme="dark"] .btn-primary{background:#3b82f6;color:#fff;box-shadow:0 8px 20px rgba(59,130,246,.22)}
+[data-theme="dark"] .btn-primary:hover{background:#2f6fe0}
+[data-theme="dark"] .btn-secondary,[data-theme="dark"] .icon-btn{background:var(--surface);color:var(--text);border-color:var(--line-strong)}
+[data-theme="dark"] .btn-secondary:hover,[data-theme="dark"] .icon-btn:hover{background:var(--surface2)}
+[data-theme="dark"] .btn-danger{color:#ff9aa5;border-color:#5a2630}
+[data-theme="dark"] .btn-success{color:#7fd6a3;border-color:#1f4a33}
+[data-theme="dark"] .demo-banner{background:#332608;color:#f2c46b;border-bottom-color:#5a4512}
+[data-theme="dark"] .eyebrow{background:#13284a;border-color:#1f3d68;color:#9cc3f5}
+[data-theme="dark"] .quick-chip{background:var(--surface);color:#b4c2d4}
+[data-theme="dark"] .quick-side{border:1px solid var(--line)}
+[data-theme="dark"] .quick-section-title b{background:#1f3a5f}
+[data-theme="dark"] .field label{color:#aab8ca}
+[data-theme="dark"] .field input,[data-theme="dark"] .field select,[data-theme="dark"] .field textarea,[data-theme="dark"] .tracking-box input,[data-theme="dark"] .date-row input,[data-theme="dark"] .search input,[data-theme="dark"] .toolbar select,[data-theme="dark"] .staff-directory-field select#staffSelect{background-color:var(--surface2);color:var(--text);border-color:var(--line-strong)}
+[data-theme="dark"] input::placeholder,[data-theme="dark"] textarea::placeholder{color:#6b7c93}
+[data-theme="dark"] .field input:focus,[data-theme="dark"] .field select:focus,[data-theme="dark"] .field textarea:focus,[data-theme="dark"] .tracking-box input:focus{border-color:#4f8ff0;box-shadow:0 0 0 3px rgba(59,130,246,.22)}
+[data-theme="dark"] .field select:disabled{opacity:.6}
+[data-theme="dark"] .optional-details summary{color:#c3cfdd}
+[data-theme="dark"] .dropzone{background:var(--surface2);border-color:#3a4d6a}
+[data-theme="dark"] .dropzone.drag{background:var(--blue-soft);border-color:var(--blue)}
+[data-theme="dark"] .file-chip{background:var(--surface2);color:#b4c2d4}
+[data-theme="dark"] .quick-submit{background:var(--surface2)}
+[data-theme="dark"] .notice{border-color:var(--line)}
+[data-theme="dark"] .notice.info{border-color:#23406b;color:#a9c9f5}
+[data-theme="dark"] .notice.success{border-color:#1f4a33;color:#9fe0b9}
+[data-theme="dark"] .notice.error{border-color:#5a2630;color:#ffb3bc}
+[data-theme="dark"] #successBox p{color:#9fe0b9!important}
+[data-theme="dark"] #successTracking{background:var(--surface2)!important;color:var(--text);border-color:#1f4a33!important}
+[data-theme="dark"] .status-new,[data-theme="dark"] .priority-medium{color:#8ab8ff}
+[data-theme="dark"] .status-triage,[data-theme="dark"] .status-assigned{color:#b7a4ff}
+[data-theme="dark"] .status-in_progress{background:#0f3038;color:#7fd3e6}
+[data-theme="dark"] .status-awaiting_user,[data-theme="dark"] .status-awaiting_parts,[data-theme="dark"] .priority-high{color:#f2c46b}
+[data-theme="dark"] .status-resolved,[data-theme="dark"] .status-closed,[data-theme="dark"] .priority-low,[data-theme="dark"] .rz-count{color:#7fd6a3}
+[data-theme="dark"] .status-cancelled{background:#1f2937;color:#a7b2c2}
+[data-theme="dark"] .priority-critical{color:#ff9aa5}
+[data-theme="dark"] .metric-open{background:#13284a;color:#8ab8ff}
+[data-theme="dark"] .metric-pending,[data-theme="dark"] .metric-due,[data-theme="dark"] .metric-warning{background:#33270f;color:#f2c46b}
+[data-theme="dark"] .metric-overdue,[data-theme="dark"] .metric-critical{background:#3a1720;color:#ff9aa5}
+[data-theme="dark"] .auth-wrap{background:linear-gradient(135deg,#0b1220,#101a2c)}
+[data-theme="dark"] .role-switch{background:var(--surface2)}
+[data-theme="dark"] .role-switch button.active{background:var(--surface);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+[data-theme="dark"] .modal-dialog{background:var(--surface)}
+[data-theme="dark"] .user-badge,[data-theme="dark"] .strip-card{background:var(--surface)}
+[data-theme="dark"] .progress{background:#1e2b40}
+[data-theme="dark"] .progress>i{background:#3b82f6}
+[data-theme="dark"] .ring{background:conic-gradient(#3b82f6 calc(var(--pct)*1%),#22314a 0)}
+[data-theme="dark"] .ring:after{background:var(--surface)}
+[data-theme="dark"] .compact-row:hover .compact-title{color:#8ab8ff}
+[data-theme="dark"] .mini-sla{background:#1a2638;color:#a5b3c5}
+[data-theme="dark"] .tech-avatar{background:#1a2a42;color:#cfe0f5}
+[data-theme="dark"] .load-badge{color:#7fd6a3}
+[data-theme="dark"] .load-badge.busy{color:#f2c46b}
+[data-theme="dark"] .load-badge.heavy{color:#ff9aa5}
+[data-theme="dark"] .table th{background:var(--surface2);color:var(--muted)}
+[data-theme="dark"] .table td{border-bottom-color:var(--line)}
+[data-theme="dark"] .table tbody tr:hover{background:var(--surface2)}
+[data-theme="dark"] .ticket-title{color:var(--text)}
+[data-theme="dark"] .drawer{background:var(--surface)}
+[data-theme="dark"] .detail-box{background:var(--surface2)}
+[data-theme="dark"] .drawer-section h3{color:#b8c6d8}
+[data-theme="dark"] .staff-selection{background:#13213a;border-color:var(--line);color:#b8c6d8}
+[data-theme="dark"] .staff-selection strong{color:#cfe0f5}
+[data-theme="dark"] .staff-clear{background:#1a2638;color:#a5b3c5}
+[data-theme="dark"] .staff-suggestions,[data-theme="dark"] .staff-option{background:var(--surface);border-color:var(--line)}
+[data-theme="dark"] .staff-option:hover,[data-theme="dark"] .staff-option.active{background:#18263d}
+[data-theme="dark"] .staff-option-other{background:#13213a;color:#8ab8ff;border-top-color:var(--line)}
+[data-theme="dark"] .staff-search-field input[readonly]{background:#13213a;color:#cfe0f5}
+[data-theme="dark"] .manual-staff-head{background:var(--surface2);border-color:var(--line)}
+[data-theme="dark"] .staff-profile{background:linear-gradient(180deg,#13213a,#111c30);border-color:#22385a}
+[data-theme="dark"] .staff-profile-title>span{background:#0f2f22;color:#7fd6a3}
+[data-theme="dark"] .staff-profile-title strong{color:var(--text)}
+[data-theme="dark"] .staff-profile-title small,[data-theme="dark"] .staff-profile-grid span{color:var(--muted)}
+[data-theme="dark"] .staff-profile-grid>div{background:var(--surface);border-color:var(--line)}
+[data-theme="dark"] .staff-profile-grid strong{color:#d6e2f0}
+[data-theme="dark"] .toast{background:#1c2b44}
+[data-theme="dark"] .toast.error{background:#7a2530}
+[data-theme="dark"] .prefs-overlay{background:rgba(0,0,0,.6)}
+@media (max-width:760px){
+  [data-theme="dark"] .table tr{background:var(--surface)}
+  [data-theme="dark"] .table td:nth-child(5),[data-theme="dark"] .table td:nth-child(6),[data-theme="dark"] .table td:nth-child(7){border-top-color:var(--line)}
+}
+@media print{html[data-theme="dark"]{color-scheme:light}}
